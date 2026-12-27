@@ -5,6 +5,7 @@ This is a [changelog](https://keepachangelog.com/en/1.0.0/).
 This project attempts to follow [semantic versioning](https://semver.org/)
 
 ## Unreleased
+  * Load `my.development.rb` after `development.rb` and before Rails initializes the logger.
 
 ## 1.7.10
   * Bugfix: fix `ArgumentError` raised by `ErrorsController` on every rendered error page under Rails 8. `_layout`'s arity changed across Rails versions, so build its arguments from the method's actual parameters instead of hardcoding a count (supports Rails 6.1–8+).

@@ -60,7 +60,7 @@ module JefferiesTube
       end
     end
 
-    initializer "load my.development.rb if present" do |config|
+    initializer "load my.development.rb if present", after: :load_environment_config, before: :load_environment_hook do
       if ::Rails.env.development?
         override_file = ::Rails.root.join "config", "environments", "my.development.rb"
         if File.file? override_file
