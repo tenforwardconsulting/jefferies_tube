@@ -6,6 +6,12 @@ This project attempts to follow [semantic versioning](https://semver.org/)
 
 ## Unreleased
 
+## 1.7.11
+  * Update `simplecov` from `~> 0.22.0` to `~> 1.3.3`, and replace the deprecated `add_filter` and `add_group` with `skip` and `group`. Coverage percentages may change:
+    * Files under `spec/`, `features/`, and `autotest/` are no longer counted, which mostly affects the 'Ungrouped' group.
+    * The 'Libraries' group only matches files in a `lib` directory, not any path containing "lib".
+  * BREAKING: Drop support for Ruby 3.2, which `simplecov` 1.3 does not support. Ruby 3.3 or later is now required.
+
 ## 1.7.10
   * Bugfix: fix `ArgumentError` raised by `ErrorsController` on every rendered error page under Rails 8. `_layout`'s arity changed across Rails versions, so build its arguments from the method's actual parameters instead of hardcoding a count (supports Rails 6.1–8+).
   * Declare a minimum `rails` dependency of `>= 6.1.7.9`.
