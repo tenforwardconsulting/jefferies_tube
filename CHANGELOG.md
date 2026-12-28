@@ -6,7 +6,7 @@ This project attempts to follow [semantic versioning](https://semver.org/)
 
 ## Unreleased
 
-## 1.7.11
+## 1.8
   * Update `simplecov` from `~> 0.22.0` to `~> 1.3.3`, and replace the deprecated `add_filter` and `add_group` with `skip` and `group`. Coverage percentages may change:
     * Files under `spec/`, `features/`, and `autotest/` are no longer counted, which mostly affects the 'Ungrouped' group.
     * The 'Libraries' group only matches files in a `lib` directory, not any path containing "lib".
