@@ -1,6 +1,17 @@
 require_relative 'database_backup_adapter'
 
 class PostgresqlBackupAdapter < DatabaseBackupAdapter
+  def self.parse_restore_jobs(value)
+    return if value.nil?
+    raise ArgumentError, 'RESTORE_JOBS must be a positive integer' unless value.to_s.match?(/\A[1-9]\d*\z/)
+
+    value.to_i
+  end
+
+  def initialize(restore_jobs: nil)
+    @restore_jobs = self.class.parse_restore_jobs(restore_jobs)
+  end
+
   def create_backup(file)
     `#{password_option} pg_dump --verbose -Fc \
     #{host_option} #{username_option} --file #{file} \
@@ -9,7 +20,8 @@ class PostgresqlBackupAdapter < DatabaseBackupAdapter
   end
 
   def restore(file)
-    `#{password_option} pg_restore --verbose --clean --no-acl --no-owner \
+    jobs_option = " -j #{@restore_jobs}" if @restore_jobs
+    `#{password_option} pg_restore --verbose --clean --no-acl --no-owner#{jobs_option} \
     #{host_option} #{username_option} -d #{database} \
     #{file}`
   end

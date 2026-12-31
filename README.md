@@ -42,6 +42,10 @@ Capture a database backup
 
 Load most recent database backup. Can specify location of backup with `FILE`.
 
+Restores run serially by default. For a custom-format dump created by `db:backup`,
+use `rake db:restore RESTORE_JOBS=4` to pass `-j 4` to `pg_restore`. Choose a
+positive integer that fits the available database connections and server resources.
+
 ### Capistrano
 
 Add this line *last* in your Capfile (it depends on rails/migrations and cap/deploy)
@@ -84,6 +88,8 @@ Make a database backup.
 Fetches the latest database backup. Useful for getting production data locally.
 
 * `cap dev db:restore FILE=path/to/backup.dump`
+
+To restore in parallel, append `RESTORE_JOBS=4` to the command above.
 
 Nuke the server's database with one you give it. Don't do this on production for obvious reasons. Useful for putting a backup fetched from production onto a dev server.
 

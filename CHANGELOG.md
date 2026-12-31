@@ -5,6 +5,7 @@ This is a [changelog](https://keepachangelog.com/en/1.0.0/).
 This project attempts to follow [semantic versioning](https://semver.org/)
 
 ## Unreleased
+  * Allow an optional `RESTORE_JOBS` count for parallel PostgreSQL restores via Rake and Capistrano.
 
 ## 1.8
   * Update `simplecov` from `~> 0.22.0` to `~> 1.3.3`, and replace the deprecated `add_filter` and `add_group` with `skip` and `group`. Coverage percentages may change:
